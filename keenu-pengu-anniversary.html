@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keenu ❤ Pengu — Teen Saal Ka Safar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@300;400;500;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#1B1730;
+    --night-2:#2E2350;
+    --night-3:#3D2C5F;
+    --marigold:#E8A33D;
+    --marigold-soft:#F2C777;
+    --rose:#D8688A;
+    --ganga:#2E7D8C;
+    --cream:#FBF1E3;
+    --cream-2:#F4E4CE;
+    --ink:#2A1F3D;
+    --display:'Fraunces', serif;
+    --body:'Work Sans', sans-serif;
+    --hand:'Kalam', cursive;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--body);
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  a{color:inherit;}
+  ::selection{background:var(--marigold); color:var(--night);}
+
+  /* ---------- Ambient floating diyas ---------- */
+  .diya-field{position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden;}
+  .diya{
+    position:absolute; bottom:-40px; font-size:1.2rem; opacity:0.55;
+    animation:float-up linear infinite;
+    filter:drop-shadow(0 0 6px rgba(232,163,61,0.6));
+  }
+  @keyframes float-up{
+    0%{transform:translateY(0) translateX(0) rotate(0deg); opacity:0;}
+    10%{opacity:0.6;}
+    90%{opacity:0.4;}
+    100%{transform:translateY(-110vh) translateX(20px) rotate(15deg); opacity:0;}
+  }
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1rem 1.5rem;
+    background:rgba(27,23,48,0.75);
+    backdrop-filter:blur(10px);
+    color:var(--cream);
+    font-family:var(--display);
+  }
+  nav .brand{font-size:1.1rem; letter-spacing:0.04em;}
+  nav .brand span{color:var(--marigold);}
+  nav .counter-pill{
+    font-family:var(--hand);
+    font-size:0.95rem;
+    background:rgba(232,163,61,0.15);
+    border:1px solid rgba(232,163,61,0.4);
+    padding:0.3rem 0.9rem;
+    border-radius:999px;
+    color:var(--marigold-soft);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding:6rem 1.5rem 3rem;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(216,104,138,0.25), transparent 55%),
+      radial-gradient(ellipse at 80% 75%, rgba(46,125,140,0.28), transparent 55%),
+      linear-gradient(160deg, var(--night) 0%, var(--night-2) 55%, var(--night-3) 100%);
+    color:var(--cream);
+    position:relative;
+    z-index:2;
+  }
+  .hero .eyebrow{
+    font-family:var(--hand);
+    color:var(--marigold-soft);
+    font-size:1.2rem;
+    margin-bottom:0.8rem;
+    letter-spacing:0.03em;
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(2.6rem, 8vw, 5.2rem);
+    line-height:1.05;
+  }
+  .hero h1 .amp{
+    color:var(--rose);
+    font-style:italic;
+    font-weight:500;
+    padding:0 0.15em;
+  }
+  .hero .nick{
+    display:block;
+    font-family:var(--hand);
+    font-size:clamp(1rem, 2.4vw, 1.4rem);
+    color:var(--marigold-soft);
+    margin-top:0.4rem;
+  }
+  .hero p.tagline{
+    max-width:38ch;
+    margin:1.6rem auto 0;
+    font-size:1.05rem;
+    color:var(--cream-2);
+    opacity:0.9;
+  }
+
+  .counter-box{
+    margin-top:2.6rem;
+    display:flex; gap:1.4rem; flex-wrap:wrap; justify-content:center;
+  }
+  .counter-box .cell{
+    background:rgba(251,241,227,0.06);
+    border:1px solid rgba(251,241,227,0.18);
+    border-radius:14px;
+    padding:0.9rem 1.3rem;
+    min-width:84px;
+  }
+  .counter-box .num{
+    font-family:var(--display);
+    font-size:1.9rem;
+    color:var(--marigold);
+    font-weight:600;
+    display:block;
+  }
+  .counter-box .lbl{
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--cream-2);
+    opacity:0.75;
+  }
+
+  .scroll-cta{
+    margin-top:3rem;
+    font-family:var(--hand);
+    color:var(--cream);
+    text-decoration:none;
+    border-bottom:1px dashed var(--marigold);
+    padding-bottom:3px;
+    font-size:1.05rem;
+    opacity:0.9;
+  }
+
+  /* ---------- Section shell ---------- */
+  section{
+    position:relative; z-index:2;
+    padding:5.5rem 1.5rem;
+    max-width:900px;
+    margin:0 auto;
+  }
+  .section-head{text-align:center; margin-bottom:3rem;}
+  .section-head .eyebrow{
+    font-family:var(--hand);
+    color:var(--ganga);
+    font-size:1.1rem;
+  }
+  .section-head h2{
+    font-family:var(--display);
+    font-size:clamp(1.8rem, 4.5vw, 2.6rem);
+    font-weight:600;
+    margin-top:0.3rem;
+  }
+
+  /* ---------- Story (how we met) ---------- */
+  .story-card{
+    background:var(--cream-2);
+    border-radius:20px;
+    padding:2.2rem;
+    font-size:1.05rem;
+    box-shadow:0 20px 40px -25px rgba(42,31,61,0.35);
+    border:1px solid rgba(42,31,61,0.06);
+  }
+  .story-card p{margin-bottom:1rem;}
+  .story-card p:last-child{margin-bottom:0;}
+  .story-card .quote{
+    font-family:var(--hand);
+    font-size:1.3rem;
+    color:var(--rose);
+    margin:1.2rem 0;
+  }
+
+  /* ---------- Timeline / blogs ---------- */
+  .timeline{
+    position:relative;
+    padding-left:2.4rem;
+  }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:0.55rem; top:0.4rem; bottom:0.4rem;
+    width:2px;
+    background:linear-gradient(var(--marigold), var(--ganga), var(--rose));
+    opacity:0.5;
+  }
+  .chapter{
+    position:relative;
+    margin-bottom:2.2rem;
+  }
+  .chapter::before{
+    content:'🪔';
+    position:absolute;
+    left:-2.4rem; top:0.2rem;
+    font-size:1.1rem;
+    filter:drop-shadow(0 0 5px rgba(232,163,61,0.7));
+  }
+  .chapter details{
+    background:#fff;
+    border-radius:16px;
+    padding:1.4rem 1.6rem;
+    border:1px solid rgba(42,31,61,0.08);
+    box-shadow:0 12px 30px -22px rgba(42,31,61,0.4);
+  }
+  .chapter summary{
+    list-style:none;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+  }
+  .chapter summary::-webkit-details-marker{display:none;}
+  .chapter .meta{
+    font-family:var(--hand);
+    color:var(--ganga);
+    font-size:0.95rem;
+  }
+  .chapter h3{
+    font-family:var(--display);
+    font-size:1.35rem;
+    font-weight:600;
+    margin-top:0.2rem;
+  }
+  .chapter .teaser{
+    font-size:0.92rem;
+    color:#6b6078;
+    margin-top:0.3rem;
+  }
+  .chapter .arrow{
+    font-size:1.4rem;
+    color:var(--marigold);
+    transition:transform 0.3s ease;
+    flex-shrink:0;
+  }
+  .chapter details[open] .arrow{transform:rotate(45deg);}
+  .chapter .full-text{
+    margin-top:1.2rem;
+    padding-top:1.2rem;
+    border-top:1px dashed rgba(42,31,61,0.15);
+    font-size:1rem;
+  }
+  .chapter .full-text p{margin-bottom:0.9rem;}
+  .chapter .full-text p:last-child{margin-bottom:0;}
+  .chapter .tag{
+    display:inline-block;
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    background:rgba(46,125,140,0.12);
+    color:var(--ganga);
+    padding:0.2rem 0.6rem;
+    border-radius:999px;
+    margin-bottom:0.6rem;
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+    gap:1rem;
+  }
+  .gallery-item{
+    aspect-ratio:3/4;
+    border-radius:14px;
+    background:
+      repeating-linear-gradient(45deg, var(--cream-2), var(--cream-2) 10px, #eddfc9 10px, #eddfc9 20px);
+    border:2px dashed rgba(216,104,138,0.4);
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    padding:0.8rem;
+    font-family:var(--hand);
+    color:var(--rose);
+    font-size:0.9rem;
+  }
+  /* Photo lagane ke liye: is div ko replace karo -> <div class="gallery-item"><img src="images/apni-photo.jpg" alt="caption" style="width:100%;height:100%;object-fit:cover;border-radius:12px"></div> */
+
+  /* ---------- Music ---------- */
+  .music-card{
+    display:flex; align-items:center; gap:1.4rem; flex-wrap:wrap;
+    background:linear-gradient(135deg, var(--night-3), var(--night-2));
+    color:var(--cream);
+    border-radius:20px;
+    padding:1.8rem 2rem;
+  }
+  .music-btn{
+    width:64px; height:64px; border-radius:50%;
+    background:var(--marigold);
+    border:none; cursor:pointer;
+    font-size:1.5rem;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--night);
+    flex-shrink:0;
+  }
+  .music-info .song{font-family:var(--display); font-size:1.2rem; font-weight:600;}
+  .music-info .from{font-family:var(--hand); color:var(--marigold-soft); font-size:0.95rem;}
+  .music-note{font-size:0.82rem; opacity:0.65; margin-top:0.4rem;}
+
+  /* ---------- Placeholder / khaas baat ---------- */
+  .placeholder-card{
+    border:2px dashed rgba(46,125,140,0.4);
+    border-radius:20px;
+    padding:2.4rem;
+    text-align:center;
+    color:var(--ganga);
+    font-family:var(--hand);
+    font-size:1.15rem;
+    background:rgba(46,125,140,0.05);
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    position:relative; z-index:2;
+    background:linear-gradient(160deg, var(--night) 0%, var(--night-3) 100%);
+    color:var(--cream);
+    text-align:center;
+    padding:4.5rem 1.5rem 3rem;
+  }
+  footer .big{
+    font-family:var(--display);
+    font-size:clamp(1.8rem, 5vw, 2.8rem);
+    font-weight:600;
+  }
+  footer .big .amp{color:var(--rose); font-style:italic;}
+  footer .names{
+    font-family:var(--hand);
+    color:var(--marigold-soft);
+    font-size:1.3rem;
+    margin-top:0.6rem;
+  }
+  footer .date{
+    margin-top:1.4rem;
+    font-size:0.85rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--cream-2);
+    opacity:0.7;
+  }
+  footer .sign{
+    margin-top:2.5rem;
+    font-family:var(--hand);
+    font-size:1rem;
+    color:var(--cream-2);
+    opacity:0.85;
+  }
+
+  /* reveal-on-scroll */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity 0.8s ease, transform 0.8s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  :focus-visible{outline:2px solid var(--marigold); outline-offset:3px;}
+
+  @media (max-width:600px){
+    nav{padding:0.8rem 1rem;}
+    section{padding:4rem 1.1rem;}
+    .music-card{flex-direction:column; text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<div class="diya-field" id="diyaField"></div>
+
+<nav>
+  <div class="brand">Keenu <span>&</span> Pengu</div>
+  <div class="counter-pill" id="navCounter">... din saath</div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <span class="eyebrow">13 August 2023 se...</span>
+  <h1>Keenu <span class="amp">&</span> Pengu
+    <span class="nick">Kundan • Sneha</span>
+  </h1>
+  <p class="tagline">Do shehar, ek Instagram request, aur ek rishta jo doori ko roz haraata raha.</p>
+
+  <div class="counter-box" id="counterBox">
+    <div class="cell"><span class="num" id="cYears">0</span><span class="lbl">Saal</span></div>
+    <div class="cell"><span class="num" id="cMonths">0</span><span class="lbl">Mahine</span></div>
+    <div class="cell"><span class="num" id="cDays">0</span><span class="lbl">Din</span></div>
+  </div>
+
+  <a href="#story" class="scroll-cta">↓ Hamari kahani padho</a>
+</header>
+
+<!-- ============ HOW WE MET ============ -->
+<section id="story" class="reveal">
+  <div class="section-head">
+    <div class="eyebrow">Shuruaat</div>
+    <h2>Jab ek Request Bhejne Se Baat Bani</h2>
+  </div>
+  <div class="story-card">
+    <p>Hum dono ek hi jagah, ek hi shehar ki hawa mein — poore <strong>10 saal</strong> tak, bina kabhi mile hue, bina jaane hue. Phir ek din Instagram par sab badla.</p>
+    <p>Maine follow request bheji, aur pehla text bhi mera hi tha. Uske baad casual baatein shuru huin — halki-phulki, bina kisi plan ke — aur dheere-dheere do mahine yun hi guzar gaye.</p>
+    <p>Phir ek phase aaya jab main khud se restricted ho gaya, thoda door hoke. Lekin kismat ko kuch aur hi manzoor tha — wapas baat shuru hui, is baar Sneha meri past ke baare mein jaanna chahti thi. Wahi curiosity, wahi baat-cheet, kab dosti se kuch aur mein badal gayi, pata hi nahi chala.</p>
+    <p class="quote">Aur is tarah, ek follow request ne 10 saal ki doori ko ek rishte mein badal diya.</p>
+  </div>
+</section>
+
+<!-- ============ TIMELINE / BLOGS ============ -->
+<section id="journey" class="reveal">
+  <div class="section-head">
+    <div class="eyebrow">Hamara Safar</div>
+    <h2>Har Mulaqat, Ek Kahani</h2>
+  </div>
+
+  <div class="timeline">
+
+    <!-- Chapter 1 -->
+    <div class="chapter">
+      <details>
+        <summary>
+          <div>
+            <div class="meta">25 March 2024 · Holi</div>
+            <h3>Pehli Mulaqat — Dehradun, Mussoorie, Rishikesh, Haridwar</h3>
+            <div class="teaser">Jis din rishta sirf baaton se nikalkar asli duniya mein aaya...</div>
+          </div>
+          <span class="arrow">+</span>
+        </summary>
+        <div class="full-text">
+          <span class="tag">Pehli Mulaqat</span>
+          <p>Relationship mein aane ke baad ki hamari pehli mulaqat, aur wo bhi Holi ke din — 25 March 2024. Itne mahino ki baaton, video calls aur intezaar ke baad, aakhirkar hum ek-dusre ke saamne khade the. Sab kuch pehli baar tha — pehli baar paas aana, ek-dusre ko dekhna, samajhna, chhoona, gale lagna, kiss karna. Har cheez naya thi, thodi alag, aur bahut hi khaas.</p>
+          <p>Hum Dehradun mein mile aur wahan se Mussoorie nikal gaye. Scooty par ghumna, pahadon ki thandi hawa, aur ek-dusre ka saath — us din ka har pal filmy lag raha tha.</p>
+          <p>Phir Rishikesh gaye — Ram Jhula aur Lakshman Jhula paar karte hue, Ganga ki lehron ko dekhte hue. Shaam ko Triveni Ghat par Ganga Aarti dekhi, aur uske baad ghante bhar Ganga ke kinare baithe rahe, bas ek-dusre ke saath, bina kuch bole bhi bahut kuch keh diya.</p>
+          <p>Safar Haridwar tak gaya, jahan hum dono ne saath mein Ganga mein snaan kiya aur Mansa Devi Mandir mein darshan-puja ki, jaise apne rishte ko wahin se ek naya aashirwad mil gaya ho.</p>
+          <p>Us mulaqat ke baad, agli baar milne ke liye humein <strong>1.5 saal</strong> ka intezaar karna tha — wo Dehradun mein thi, main Kolkata mein. Ek tough phase, jahan hum apna rishta banaye rakhte hue, emotional ups-downs ke saath, itni doori ke bawajood ek-dusre ke liye hustle karte rahe.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- Chapter 2 -->
+    <div class="chapter">
+      <details>
+        <summary>
+          <div>
+            <div class="meta">1 September 2025 · Delhi</div>
+            <h3>Intezaar Ka Ant — 7 Din, Ek Dusre Ke Saath</h3>
+            <div class="teaser">Doh dilon ke beech 1.5 saal ka faasla, aakhir mit gaya...</div>
+          </div>
+          <span class="arrow">+</span>
+        </summary>
+        <div class="full-text">
+          <span class="tag">Doosri Mulaqat</span>
+          <p>1.5 saal ka lamba intezaar khatam hua 1 September 2025 ko, jab hum Delhi mein mile. Is baar feeling wahi thi jo pehli baar thi, par ussey bhi zyada excitement aur thodi si darr ke saath mila hua — main apne mehboob se milne ja raha tha, aur dil mein mixed feelings the.</p>
+          <p>Is baar hum poore 7 din ke liye mile the, lekin mere exams the isliye hum bahar ghumne nahi gaye. Uske bajaye hamari mulaqat thi ek hotel room ke andar — saath mein khaana, baatein, aur bahut saare emotional moments.</p>
+          <p>Ek raat 2:30 baje, main pehli baar uske gale lagkar rone laga — bahut zyada, bas is khayal se ki kahin main usse kho na doon. 1.5 saal ke intezaar ke baad, hum dono ko chahiye thi bas ye — slow, soothing, bina kisi rush ke, poore 7 din, ek-dusre ke saath.</p>
+          <p>Phir wo waqt bhi aa gaya jab mujhe jaana tha — 8 tareekh ko meri train thi, aur ek baar phir doori shuru ho gayi.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- Chapter 3 -->
+    <div class="chapter">
+      <details>
+        <summary>
+          <div>
+            <div class="meta">23 December 2025 · Kolkata</div>
+            <h3>Jab Wo Mere Shehar Aayi</h3>
+            <div class="teaser">Howrah station, chaotic sheher, aur Christmas ki ek pyari raat...</div>
+          </div>
+          <span class="arrow">+</span>
+        </summary>
+        <div class="full-text">
+          <span class="tag">Teesri Mulaqat</span>
+          <p>23 December 2025 — is baar wo mujhse milne Kolkata aayi. Uski excitement ke chalte main raat bhar so nahi paya, aur subah Howrah station 30 minutes late pahuncha — jisne uska mood thoda kharab kar diya. Thake, preshaan se din ki shuruaat hui.</p>
+          <p>Shaam ko hum South City Mall, Newtown gaye, snacks liye. Uske baad Dharmatala ke street market mein shopping karwai, aur Chandni Market ghume.</p>
+          <p>Agli subah humne Kolkata ka asli rang dekha — Victoria Memorial, St. Paul's Cathedral, Birla Planetarium, aur saath mein shehar ki iconic yellow taxi, tram, local train aur metro bhi try ki. Christmas ki raat Kolkata ki hectic, chaotic, aur khoobsurat sadkon par bahut hi pyari lagi.</p>
+          <p>Uske jaane ka plan delay hua, toh humein thoda aur waqt mil gaya — Dakshineswar Kali Mandir aur Belur Math gaye, jahan ki shaanti aur khoobsurati dil ko sukoon de gayi. Shaam ko Howrah Bridge ke neeche ek boat ride ki, jo bahut hi pyara moment tha. Aakhir mein uske jaane ka waqt aaya — main use station chhodne gaya, aur wo ro rahi thi.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- Chapter 4 -->
+    <div class="chapter">
+      <details>
+        <summary>
+          <div>
+            <div class="meta">April 2026 · Rishikesh</div>
+            <h3>Do Pahiya, Ek Dil — Bike Ride Ka Sapna Pura</h3>
+            <div class="teaser">Ganga ke kinare, aadhi raat ko momos, aur ek purani khwahish...</div>
+          </div>
+          <span class="arrow">+</span>
+        </summary>
+        <div class="full-text">
+          <span class="tag">Chauthi Mulaqat</span>
+          <p>April 2026 mein hui ek aur pyari mulaqat, jahan maine apni ek purani khwahish poori ki — Sneha ke saath bike riding karne ki. Hum Dehradun se Rishikesh nikle, aur wahan se Ganga ke kinare-kinare ghoome.</p>
+          <p>Raat ke 12 baje Triveni Ghat par baithkar humne saath mein momos khaye, aur poora Rishikesh explore kiya — sadkon par bas hum dono, Ganga ki awaaz, aur ek-dusre ka saath.</p>
+        </div>
+      </details>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ GALLERY (placeholder) ============ -->
+<section id="gallery" class="reveal">
+  <div class="section-head">
+    <div class="eyebrow">Yaadon Ka Album</div>
+    <h2>Hamari Photos</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">Dehradun / Mussoorie<br>photo yahan lagao</div>
+    <div class="gallery-item">Rishikesh Ganga Aarti<br>photo yahan lagao</div>
+    <div class="gallery-item">Haridwar<br>photo yahan lagao</div>
+    <div class="gallery-item">Delhi<br>photo yahan lagao</div>
+    <div class="gallery-item">Kolkata Streets<br>photo yahan lagao</div>
+    <div class="gallery-item">Howrah Bridge Boat Ride<br>photo yahan lagao</div>
+    <div class="gallery-item">Rishikesh Bike Ride<br>photo yahan lagao</div>
+    <div class="gallery-item">Aapki Favourite Pic<br>photo yahan lagao</div>
+  </div>
+  <!-- Har box ko aise replace karo:
+       <div class="gallery-item"><img src="images/photo1.jpg" alt="Mussoorie" style="width:100%;height:100%;object-fit:cover;border-radius:12px"></div> -->
+</section>
+
+<!-- ============ MUSIC ============ -->
+<section id="music" class="reveal">
+  <div class="section-head">
+    <div class="eyebrow">Hamara Gaana</div>
+    <h2>Is Safar Ka Theme Song</h2>
+  </div>
+  <div class="music-card">
+    <button class="music-btn" id="musicToggle" aria-label="Gaana chalu/band karo">▶</button>
+    <div class="music-info">
+      <div class="song">Moula Moula</div>
+      <div class="from">Singham Returns</div>
+      <div class="music-note">Audio file abhi placeholder hai — apni "moula-moula.mp3" file <code>audio/</code> folder mein daalkar neeche wali line mein src update karo.</div>
+    </div>
+  </div>
+  <audio id="bgAudio" loop>
+    <source src="audio/moula-moula.mp3" type="audio/mpeg">
+  </audio>
+</section>
+
+<!-- ============ PLACEHOLDER SECTION (user will fill) ============ -->
+<section id="khaas-baat" class="reveal">
+  <div class="section-head">
+    <div class="eyebrow">Ek Aur Khaas Baat</div>
+    <h2>Yahan Kuch Special Add Karo</h2>
+  </div>
+  <div class="placeholder-card">
+    ✍️ Ye section khaali chhoda gaya hai — apni marzi se koi khaas baat, promise, ya letter yahan likh dena.
+  </div>
+  <!-- Placeholder: is div ko apne text/HTML se replace kar lena -->
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="big">Happy 3rd Anniversary <span class="amp">🤍</span></div>
+  <div class="names">Keenu &amp; Pengu</div>
+  <div class="date">13 · 08 · 2023 — aur aage bhi...</div>
+  <div class="sign">10 saal ki doori se shuru hokar, har mulaqat mein thoda aur paas aate hue —<br>yehi hamari kahani hai, aur ye abhi khatam nahi hui.</div>
+</footer>
+
+<script>
+  // Live counter since 13 Aug 2023
+  const startDate = new Date(2023, 7, 13); // month is 0-indexed
+  function updateCounter(){
+    const now = new Date();
+    let years = now.getFullYear() - startDate.getFullYear();
+    let months = now.getMonth() - startDate.getMonth();
+    let days = now.getDate() - startDate.getDate();
+    if(days < 0){
+      months -= 1;
+      const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+      days += prevMonth.getDate();
+    }
+    if(months < 0){
+      years -= 1;
+      months += 12;
+    }
+    document.getElementById('cYears').textContent = years;
+    document.getElementById('cMonths').textContent = months;
+    document.getElementById('cDays').textContent = days;
+
+    const totalDays = Math.floor((now - startDate) / (1000*60*60*24));
+    document.getElementById('navCounter').textContent = totalDays + ' din saath ❤';
+  }
+  updateCounter();
+  setInterval(updateCounter, 1000*60*30);
+
+  // Floating diyas
+  const diyaField = document.getElementById('diyaField');
+  const diyaCount = window.innerWidth < 600 ? 8 : 16;
+  for(let i=0; i<diyaCount; i++){
+    const d = document.createElement('span');
+    d.className = 'diya';
+    d.textContent = '🪔';
+    d.style.left = Math.random()*100 + 'vw';
+    d.style.animationDuration = (14 + Math.random()*14) + 's';
+    d.style.animationDelay = (Math.random()*20) + 's';
+    d.style.fontSize = (0.9 + Math.random()*0.9) + 'rem';
+    diyaField.appendChild(d);
+  }
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Music toggle
+  const audio = document.getElementById('bgAudio');
+  const musicBtn = document.getElementById('musicToggle');
+  let playing = false;
+  musicBtn.addEventListener('click', () => {
+    if(!playing){
+      audio.play().catch(() => {
+        alert('Audio file abhi add nahi hui hai. "audio/moula-moula.mp3" ke naam se apna gaana daal dena.');
+      });
+      musicBtn.textContent = '❚❚';
+      playing = true;
+    } else {
+      audio.pause();
+      musicBtn.textContent = '▶';
+      playing = false;
+    }
+  });
+</script>
+
+</body>
+</html>
